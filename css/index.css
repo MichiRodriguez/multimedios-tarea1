@@ -1,0 +1,645 @@
+/* ============================================================
+   index.css — TheBlog Clone
+   COMMITS:
+   COMMIT 1 → index.html
+   COMMIT 2 → Secciones 1, 2 y 3 (Variables + Reset + Utilidades)
+   COMMIT 3 → Secciones 4 a 10 (Header, Cards, Layout, Sidebar,
+               Footer + Responsive)
+   ============================================================ */
+
+/* ============================================================
+   SECCIÓN 1 — VARIABLES CSS   ← COMMIT 2
+   ============================================================ */
+:root {
+    --color-primario:    #1a1a2e;
+    --color-secundario:  #0f3460;
+    --color-destacado:   #e94560;
+
+    --color-lifestyle:   #5c6bc0;
+    --color-salud:       #e53935;
+    --color-juegos:      #f9a825;
+    --color-viaje:       #00897b;
+
+    --color-fondo:       #f5f5f7;
+    --color-superficie:  #ffffff;
+    --color-texto:       #2d2d2d;
+    --color-suave:       #777777;
+    --color-borde:       #e0e0e0;
+
+    --fuente-titulo: 'Playfair Display', Georgia, serif;
+    --fuente-cuerpo: 'Source Sans 3', Helvetica, sans-serif;
+
+    --espacio-xs: 0.4rem;
+    --espacio-s:  0.8rem;
+    --espacio-m:  1.6rem;
+    --espacio-l:  2.4rem;
+    --espacio-xl: 4rem;
+
+    --radio-s:      4px;
+    --radio-m:      8px;
+    --radio-l:      12px;
+    --sombra:       0 2px 12px rgba(0, 0, 0, 0.10);
+    --sombra-hover: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* ============================================================
+   SECCIÓN 2 — RESET & BASE   ← COMMIT 2
+   ============================================================ */
+
+/* SELECTOR DE ELEMENTO: aplica a todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.7;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+ul {
+    list-style: none;
+}
+
+figure {
+    margin: 0;
+}
+
+/* ============================================================
+   SECCIÓN 3 — UTILIDADES   ← COMMIT 2
+   ============================================================ */
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--espacio-m);
+}
+
+/* CLASE .enlace-falso — simula visualmente un enlace sin serlo.
+   DECISIÓN DE CASCADA: .enlace-falso tiene mayor especificidad
+   que el selector de elemento "a", por eso sus estilos de
+   color y cursor prevalecen sin necesitar !important. */
+.enlace-falso {
+    color: #1a5fb4;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+/* PSEUDO-SELECTOR :hover — más específico que .enlace-falso
+   solo, garantiza que el cambio de color al pasar el
+   mouse se aplique correctamente */
+.enlace-falso:hover {
+    color: var(--color-destacado);
+    text-decoration: underline;
+}
+
+/* ============================================================
+   SECCIÓN 4 — ENCABEZADO   ← COMMIT 3
+   ============================================================ */
+.encabezado {
+    background-color: var(--color-primario);
+    color: #fff;
+    padding: var(--espacio-m) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.enc-interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-m);
+}
+
+.marca {
+    font-family: var(--fuente-titulo);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+    cursor: default;
+}
+
+.nav-menu ul {
+    display: flex;
+    gap: var(--espacio-m);
+}
+
+/* SELECTOR DE CLASE: estilo base de cada ítem del menú */
+.nav-item {
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.75);
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+/* PSEUDO-SELECTOR :hover — más específico que .nav-item
+   porque añade el pseudo-selector. La cascada lo aplica
+   por encima del estilo base sin necesitar !important. */
+.nav-item:hover {
+    color: #fff;
+    border-bottom-color: var(--color-destacado);
+}
+
+.btn-buscar {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: var(--espacio-xs) var(--espacio-s);
+    border-radius: var(--radio-m);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-buscar:hover,
+.btn-buscar:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    outline: 2px solid var(--color-destacado);
+}
+
+/* ============================================================
+   SECCIÓN 5 — TARJETAS HERO   ← COMMIT 3
+   ============================================================ */
+.sec-tarjetas {
+    padding: var(--espacio-l) 0;
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--espacio-m);
+}
+
+.tarjeta {
+    border-radius: var(--radio-l);
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.tarjeta:hover {
+    box-shadow: var(--sombra-hover);
+    transform: translateY(-4px);
+}
+
+.tarjeta--overlay {
+    height: 280px;
+}
+
+.tarjeta--overlay .tarjeta__fig {
+    height: 100%;
+}
+
+.tarjeta--overlay .tarjeta__fig img {
+    height: 100%;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta--overlay:hover .tarjeta__fig img {
+    transform: scale(1.05);
+}
+
+/* DECISIÓN DE CASCADA: .tarjeta--overlay .tarjeta__cuerpo
+   tiene mayor especificidad que solo .tarjeta__cuerpo porque
+   combina clase modificadora + descendiente. Así sobreescribe
+   posición y fondo sin necesitar !important. */
+.tarjeta--overlay .tarjeta__cuerpo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--espacio-m);
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.3) 70%,
+        transparent 100%
+    );
+    color: #fff;
+}
+
+.tarjeta__titulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin: var(--espacio-xs) 0;
+}
+
+.tarjeta__sub {
+    font-size: 0.78rem;
+    opacity: 0.75;
+}
+
+/* ============================================================
+   SECCIÓN 6 — ETIQUETAS DE CATEGORÍA   ← COMMIT 3
+   ============================================================ */
+.etiqueta {
+    display: inline-block;
+    padding: 2px var(--espacio-s);
+    border-radius: var(--radio-s);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+
+/* DECISIÓN DE CASCADA: los modificadores .etiqueta--* tienen
+   la misma especificidad que .etiqueta pero aparecen DESPUÉS
+   en el archivo. El orden de declaración en la cascada
+   garantiza que su color de fondo prevalezca sin !important. */
+.etiqueta--lifestyle { background-color: var(--color-lifestyle); }
+.etiqueta--salud     { background-color: var(--color-salud);     }
+.etiqueta--juegos    { background-color: var(--color-juegos);    }
+.etiqueta--viaje     { background-color: var(--color-viaje);     }
+
+/* ============================================================
+   SECCIÓN 7 — LAYOUT PRINCIPAL CON GRID AREAS   ← COMMIT 3
+   ============================================================ */
+.sec-principal {
+    padding: var(--espacio-xl) 0;
+}
+
+.diseno-grilla {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-areas: "articulos barra";
+    gap: var(--espacio-xl);
+    align-items: start;
+}
+
+.col-articulos {
+    grid-area: articulos;
+}
+
+.barra-lat {
+    grid-area: barra;
+}
+
+.post--grande .post__fig {
+    margin-bottom: var(--espacio-m);
+}
+
+.post--grande .post__fig img {
+    height: 340px;
+    border-radius: var(--radio-m);
+}
+
+.post__meta {
+    margin-bottom: var(--espacio-xs);
+}
+
+.post__categoria {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-viaje);
+    letter-spacing: 1px;
+}
+
+.post__titulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: var(--espacio-s);
+    color: var(--color-primario);
+}
+
+.post__autor {
+    font-size: 0.82rem;
+    color: var(--color-suave);
+    margin-bottom: var(--espacio-s);
+}
+
+.post__resumen {
+    font-size: 0.93rem;
+    color: var(--color-suave);
+    margin-bottom: var(--espacio-s);
+}
+
+.rejilla-posts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-l);
+    margin-top: var(--espacio-l);
+    padding-top: var(--espacio-l);
+    border-top: 1px solid var(--color-borde);
+}
+
+.post--chico .post__fig img {
+    height: 180px;
+    border-radius: var(--radio-m);
+    margin-bottom: var(--espacio-s);
+}
+
+/* DECISIÓN DE CASCADA: .post--chico .post__titulo tiene mayor
+   especificidad que .post__titulo solo porque combina dos
+   clases. Por eso reduce el tamaño sin romper el título
+   del artículo principal, sin usar !important. */
+.post--chico .post__titulo {
+    font-size: 1rem;
+}
+
+.caja-mas {
+    text-align: center;
+    margin-top: var(--espacio-xl);
+    padding-top: var(--espacio-l);
+    border-top: 2px solid var(--color-borde);
+}
+
+.btn-mas {
+    display: inline-block;
+    padding: var(--espacio-s) var(--espacio-l);
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+    font-family: var(--fuente-cuerpo);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: var(--radio-m);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-mas:hover {
+    background-color: var(--color-primario);
+    color: #fff;
+}
+
+/* ============================================================
+   SECCIÓN 8 — BARRA LATERAL Y WIDGETS   ← COMMIT 3
+   ============================================================ */
+.barra-lat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-l);
+}
+
+.widget {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-l);
+    padding: var(--espacio-l);
+    box-shadow: var(--sombra);
+}
+
+.widget__titulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.05rem;
+    margin-bottom: var(--espacio-s);
+    color: var(--color-primario);
+    padding-bottom: var(--espacio-s);
+    border-bottom: 2px solid var(--color-borde);
+}
+
+.widget__sub {
+    font-size: 0.82rem;
+    color: var(--color-suave);
+    margin-bottom: var(--espacio-m);
+}
+
+.form-boletin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-s);
+}
+
+/* SELECTOR DE ELEMENTO: estilo base del elemento label */
+label {
+    font-family: var(--fuente-cuerpo);
+}
+
+.campo-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-suave);
+}
+
+/* CLASE .campo-input — mayor especificidad que el selector
+   de elemento "input" o "select". La cascada da prioridad
+   a la clase sobre el elemento, por eso sus estilos se
+   aplican sin necesitar !important. */
+.campo-input {
+    width: 100%;
+    padding: var(--espacio-s) var(--espacio-m);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-s);
+    background-color: #fff;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* PSEUDO-SELECTOR :focus — accesibilidad desde teclado */
+.campo-input:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.15);
+}
+
+.btn-suscribir {
+    padding: var(--espacio-s);
+    background-color: var(--color-primario);
+    color: #fff;
+    font-family: var(--fuente-cuerpo);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: var(--radio-s);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-suscribir:hover,
+.btn-suscribir:focus {
+    background-color: var(--color-destacado);
+    outline: 2px solid var(--color-destacado);
+    outline-offset: 2px;
+}
+
+.lista-cats li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacio-s) 0;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 0.93rem;
+}
+
+/* PSEUDO-SELECTOR :last-child — elimina el borde del último
+   elemento sin necesitar una clase extra */
+.lista-cats li:last-child {
+    border-bottom: none;
+}
+
+.cat-num {
+    font-weight: 600;
+    color: var(--color-suave);
+    font-size: 0.85rem;
+}
+
+.lista-recientes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-m);
+}
+
+.rec-item {
+    display: flex;
+    gap: var(--espacio-s);
+    align-items: flex-start;
+}
+
+.rec-item__img {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: var(--radio-s);
+    object-fit: cover;
+}
+
+.rec-item__titulo {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    margin-bottom: var(--espacio-xs);
+}
+
+.rec-item__fecha {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--color-suave);
+}
+
+/* ============================================================
+   SECCIÓN 9 — PIE DE PÁGINA   ← COMMIT 3
+   ============================================================ */
+.pie {
+    background-color: var(--color-primario);
+    color: rgba(255, 255, 255, 0.65);
+    padding: var(--espacio-l) 0;
+    margin-top: var(--espacio-xl);
+}
+
+.pie-interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espacio-m);
+}
+
+.pie-marca {
+    font-family: var(--fuente-titulo);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.pie-derechos {
+    font-size: 0.82rem;
+}
+
+.pie-nav {
+    display: flex;
+    gap: var(--espacio-m);
+}
+
+/* DECISIÓN DE CASCADA: .pie .enlace-falso es más específico
+   que .enlace-falso solo (descendiente + clase), por eso
+   sobreescribe el color azul por blanco solo dentro del
+   pie de página sin afectar el resto de la página. */
+.pie .enlace-falso {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.pie .enlace-falso:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ============================================================
+   SECCIÓN 10 — RESPONSIVE   ← COMMIT 3
+   ============================================================ */
+
+/* Tablet */
+@media only screen and (max-width: 900px) {
+    .diseno-grilla {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "articulos"
+            "barra";
+    }
+
+    .rejilla-tarjetas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rejilla-tarjetas .tarjeta:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media only screen and (max-width: 600px) {
+    .rejilla-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .rejilla-tarjetas .tarjeta:last-child {
+        grid-column: auto;
+    }
+
+    .rejilla-posts {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-menu ul {
+        gap: var(--espacio-s);
+    }
+
+    .nav-item {
+        font-size: 0.75rem;
+    }
+
+    .post__titulo {
+        font-size: 1.4rem;
+    }
+}
